@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{# Define o título específico para esta página #}
+{% block title %}Mosaiko - Checagem de Fatos{% endblock %}
+
+{# Adiciona a folha de estilo específica para a página de Checagem de Fatos #}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', path='check/check.css') }}">
+{% endblock %}
+
+{# O conteúdo principal da página é inserido aqui #}
+{% block content %}
+<div class="container-check">
+    <div class="header-check">
+        <h1>🔍 Sistema de Checagem de Fatos com IA</h1>
+        <p>Verificação automatizada de informações usando Inteligência Artificial</p>
+    </div>
+
+    <div class="main-content-check">
+        <div class="input-section-check">
+            <div class="input-form-check">
+                <h2>📝 Nova Checagem</h2>
+                <form id="factCheckForm">
+                    <div class="form-group">
+                        <label for="texto">Texto para Verificação:</label>
+                        <textarea id="texto" name="texto" required placeholder="Cole aqui o texto, alegação ou notícia que deseja verificar..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo_midia">Tipo de Mídia:</label>
+                        <select id="tipo_midia" name="tipo_midia">
+                            <option value="texto">Texto</option>
+                            <option value="imagem">Imagem</option>
+                            <option value="video">Vídeo</option>
+                            <option value="audio">Áudio</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="url_fonte">URL da Fonte (opcional):</label>
+                        <input type="url" id="url_fonte" name="url_fonte" placeholder="https://exemplo.com/noticia">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contexto">Contexto Adicional (opcional):</label>
+                        <textarea id="contexto" name="contexto" rows="3" placeholder="Forneça informações adicionais que possam ajudar na verificação..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-check" id="submitBtn">
+                        Iniciar Verificação
+                    </button>
+                </form>
+            </div>
+
+            <div class="progress-bar-check" style="display: none;" id="progressBar">
+                <div class="progress-fill-check" id="progressFill" style="width: 0%">0%</div>
+            </div>
+
+            <div id="statusMessages"></div>
+        </div>
+
+        <div class="results-section-check">
+            <div class="tabs-check">
+                <button class="tab-check active" onclick="openTab(event, 'modulo1')">
+                    📥 Extração Multi-modal
+                </button>
+                <button class="tab-check" onclick="openTab(event, 'modulo2')">
+                    🔎 Detecção de Alegações
+                </button>
+                <button class="tab-check" onclick="openTab(event, 'modulo3')">
+                    📚 Recuperação de Evidências
+                </button>
+                <button class="tab-check" onclick="openTab(event, 'modulo4')">
+                    ⚖️ Análise e Veredito
+                </button>
+            </div>
+
+            <div id="modulo1" class="tab-content-check active">
+                <div class="result-card-check">
+                    <h3>📥 Módulo 1: Extração de Recursos Multi-modal</h3>
+                    <p>Este módulo processa o conteúdo de entrada (texto, imagem, vídeo ou áudio) e extrai informações relevantes para análise.</p>
+                    <div id="modulo1-content">
+                        <p style="color: #999; text-align: center; padding: 40px;">
+                            Aguardando início da verificação...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo2" class="tab-content-check">
+                <div class="result-card-check">
+                    <h3>🔎 Módulo 2: Detecção de Alegações</h3>
+                    <p>Identifica e classifica alegações verificáveis no conteúdo, gerando consultas de busca otimizadas.</p>
+                    <div id="modulo2-content">
+                        <p style="color: #999; text-align: center; padding: 40px;">
+                            Aguardando processamento...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo3" class="tab-content-check">
+                <div class="result-card-check">
+                    <h3>📚 Módulo 3: Recuperação de Evidências</h3>
+                    <p>Busca evidências em fontes externas confiáveis para validar ou refutar as alegações detectadas.</p>
+                    <div id="modulo3-content">
+                        <p style="color: #999; text-align: center; padding: 40px;">
+                            Aguardando processamento...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo4" class="tab-content-check">
+                <div class="result-card-check">
+                    <h3>⚖️ Módulo 4: Análise Comparativa e Veredito</h3>
+                    <p>Analisa as evidências coletadas e gera um veredito final sobre a veracidade das alegações.</p>
+                    <div id="modulo4-content">
+                        <p style="color: #999; text-align: center; padding: 40px;">
+                            Aguardando processamento...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{# Adiciona o script JS específico para a interatividade desta página #}
+{% block scripts %}
+    <script src="{{ url_for('static', path='check/check.js') }}"></script>
+{% endblock %}

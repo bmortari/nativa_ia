@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Mosaiko - Auditoria{% endblock %}
+
+{% block styles %}
+<style>
+    /* 
+     *  Remove o padding padrão do container de conteúdo NESTA PÁGINA
+     *  para que o iframe possa ocupar todo o espaço disponível.
+     */
+    .content-container {
+        padding: 0;
+        height: 100%; /* Garante que o container ocupe a altura da área principal */
+        display: flex; /* Usa flexbox para o iframe se esticar */
+    }
+
+    /*
+     *  Estiliza o iframe para que ele preencha completamente o 
+     *  content-container, sem bordas ou margens.
+     */
+    #licitacao-iframe {
+        width: 100%;
+        height: 100%;
+        border: none; /* Remove a borda padrão do iframe */
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <iframe id="licitacao-iframe" 
+            src="http://5.189.163.153:8081/"
+            title="Licitação com IA">
+        
+        <!-- Mensagem exibida caso o navegador do usuário não suporte iframes -->
+        <p>Seu navegador não suporta iframes. Por favor, acesse a aplicação diretamente.</p>
+    </iframe>
+</div>
+{% endblock %}

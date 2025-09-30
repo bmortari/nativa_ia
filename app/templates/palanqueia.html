@@ -1,0 +1,45 @@
+{% extends "base.html" %} 
+
+{% block title %}Nativa - PalanqueIA{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='palanqueia/palanqueia.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <div class="header-chat">
+        <h1>Consulta Planos de Governo</h1>
+        <p>Converse com um agente de IA treinado para responder perguntas sobre planos de governo de candidatos políticos</p>
+    </div>
+
+    <div id="chat-interface">
+        <div id="chat-container" class="chat-container">
+        </div>
+
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <button id="new-chat-button" class="new-chat-button" aria-label="Novo Chat">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+            </button>
+            
+            <input type="text" id="message-input" class="input-field" placeholder="Pergunte alguma coisa..." autocomplete="off">
+            
+            <button id="send-button" class="send-button" aria-label="Enviar mensagem">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', path='palanqueia/palanqueia.js') }}"></script>
+{% endblock %}

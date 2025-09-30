@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    --theme-gradient: linear-gradient(135deg, #1a6b65 0%, #42a594 100%);
+    --theme-primary-color: #1a6b65;
+    --theme-accent-color: #42a594;
+    --theme-shadow-color: rgba(26, 107, 101, 0.3);
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: var(--theme-gradient);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.text-areas {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    height: calc(100% - 220px);
+    margin: 0 0 15px 0;
+    position: relative;
+}
+
+.text-column {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 12px;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.text-column:first-child {
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 60, 62, 0.2);
+}
+
+.text-column:last-child {
+    background-color: #f3f8f7;
+    border: 1px solid rgba(66, 165, 148, 0.3);
+}
+
+.text-column-header {
+    background-color: #1a6b65;
+    color: white;
+    padding: 12px 15px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.text-column-header i {
+    margin-right: 6px;
+    font-size: 1.1rem;
+}
+
+.textarea {
+    height: 100%;
+    border: none;
+    resize: none;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    outline: none;
+    flex: 1;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.text-column:first-child .textarea {
+    background-color: #ffffff;
+}
+
+.text-column:last-child .textarea {
+    background-color: #f3f8f7;
+    height: 100%;
+    max-height: calc(100vh - 250px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    word-wrap: break-word;
+}
+
+.textarea:empty::before {
+    content: attr(data-placeholder);
+    color: #888;
+    pointer-events: none;
+    opacity: 1;
+}  
+
+.textarea::placeholder {
+    color: #888;
+}
+
+.word-count {
+    padding: 10px 15px;
+    color: #666;
+    font-size: 14px;
+    background-color: rgba(15, 60, 62, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.word-count span {
+    flex: 1;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 5px 0 15px;
+    background-color: transparent;
+}
+
+button {
+    background-color: #1a6b65;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.9rem 0;
+    width: 210px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(15, 60, 62, 0.25);
+}
+
+.simpli {
+    font-size: 1.1rem;
+    margin-right: 8px;
+}
+
+button:hover {
+    background-color: #0f3c3e;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(15, 60, 62, 0.3);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+#humanize-btn {
+    background-color: #42a594;
+}
+
+#humanize-btn:hover {
+    background-color: #1a6b65;
+}
+
+#minuta-btn {
+    background-color: #1a6b65;
+}
+
+#minuta-btn:hover {
+    background-color: #0f3c3e;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .text-areas {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .text-column {
+        margin: 10px 0;
+        min-height: 250px;
+    }
+}

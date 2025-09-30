@@ -1,0 +1,64 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- O título pode ser dinâmico -->
+    <title>{% block title %}Mosaiko{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='img/logo-front.png') }}">
+    <!-- Link para o arquivo de estilo unificado -->
+    <link rel="stylesheet" href="{{ url_for('static', path='mosaiko/index.css') }}">
+    <!-- Biblioteca de ícones Unicons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <!-- Bloco para CSS específico da página -->
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <!-- Menu Lateral (Sidebar) -->
+    <aside class="sidebar">
+        <nav class="nav-container">
+            <ul class="nav-menu">
+
+                
+                <li class="nav-item">
+                    <a href="{{ url_for('read_inicio') }}" class="nav-link {% if active_page == 'inicio' %}active{% endif %}">
+                        <div class="nav-link-content">
+                            <i class="uil uil-heart nav-icon"></i>
+                            <span>Início</span>
+                        </div>
+                    </a>
+                </li>
+
+                <!-- Item do Menu: Início -->
+                <li class="nav-item">
+                    <!-- A classe 'active' é adicionada dinamicamente pelo servidor -->
+                    <a href="{{ url_for('read_home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                        <div class="nav-link-content">
+                            <i class="uil uil-estate nav-icon"></i>
+                            <span>Agentes</span>
+                        </div>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo Principal - Será preenchido pelas páginas filhas -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Rodapé 
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 Todos os direitos reservados.</p>
+        </div>
+    </footer>-->
+
+    <!-- JS principal com a lógica do submenu -->
+    <script src="{{ url_for('static', path='mosaiko/index.js') }}"></script>
+    <!-- Bloco para JS específico da página -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,213 @@
+:root {
+    --theme-gradient: linear-gradient(135deg, #1a6b65 0%, #42a594 100%);
+    --light-bg: #f5f5f0;
+    --medium-accent: #42a594;
+    --dark-accent: #1a6b65;
+    --darkest-accent: #0f3c3e;
+    
+    /* --- ALTERAÇÃO 1: Renomeamos a variável para ser específica do chat --- */
+    --chat-text-color: #0f3c3e; /* Esta cor agora é SÓ para o chat */
+    
+    --input-bg: #f5f5f0;
+    --send-btn: #42a594;
+    --success-color: #4CAF50;
+    --warning-color: #FF9800;
+    --error-color: #F44336;
+}
+
+.header-chat {
+    background: var(--theme-gradient);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.header-chat h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-chat p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.content-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1; /* Garante que o container preencha o espaço vertical */
+}
+
+#chat-interface {
+    background-color: rgba(245, 245, 240, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    flex: 1; 
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    
+    /* --- ALTERAÇÃO 2: Usamos a nova variável específica aqui --- */
+    color: var(--chat-text-color);
+    
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+#chat-interface .chat-container {
+    flex: 1;
+    padding: 15px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#chat-interface .message {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 18px;
+    line-height: 1.5;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+#chat-interface .bot-message {
+    align-self: flex-start;
+    background-color: var(--medium-accent);
+    color: var(--light-bg);
+    border-bottom-left-radius: 5px;
+}
+
+#chat-interface .user-message {
+    align-self: flex-end;
+    background-color: var(--dark-accent);
+    color: var(--light-bg);
+    border-bottom-right-radius: 5px;
+}
+
+#chat-interface .input-container {
+    padding: 10px 20px;
+    background-color: var(--light-bg);
+    border-top: 1.5px solid var(--medium-accent);
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+#chat-interface .input-field {
+    flex: 1;
+    padding: 10px 40px 10px 15px;
+    border: 1.5px solid var(--dark-accent);
+    border-radius: 25px;
+    background-color: var(--input-bg);
+    font-size: 1rem;
+    
+    /* --- ALTERAÇÃO 3: E usamos a nova variável aqui também --- */
+    color: var(--chat-text-color);
+    
+    outline: none;
+    margin-right: 10px;
+}
+
+#chat-interface .send-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--send-btn);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: color 0.2s ease;
+}
+
+#chat-interface .send-button:hover {
+    color: var(--darkest-accent);
+    opacity: 0.8;
+}
+
+#chat-interface .typing-indicator {
+    align-self: flex-start;
+    background-color: var(--medium-accent);
+    color: var(--light-bg);
+    padding: 10px 15px;
+    border-radius: 18px;
+    border-bottom-left-radius: 5px;
+    margin: 0 20px 5px;
+    display: none;
+}
+
+#chat-interface .typing-dots {
+    display: flex;
+    align-items: center;
+}
+
+#chat-interface .dot {
+    width: 8px;
+    height: 8px;
+    margin: 0 2px;
+    background-color: rgba(245, 245, 240, 0.7);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+#chat-interface .dot:nth-child(1) { animation-delay: -0.32s; }
+#chat-interface .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#chat-interface .new-chat-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark-accent);
+    padding: 8px;
+    margin-right: 5px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+#chat-interface .new-chat-button:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* --- ESTILO ADICIONADO PARA O NOVO BOTÃO --- */
+#chat-interface .new-chat-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark-accent);
+    padding: 8px;
+    margin-right: 5px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+#chat-interface .new-chat-button:hover {
+    opacity: 1;
+    transform: rotate(90deg); /* Efeito visual ao passar o rato */
+}

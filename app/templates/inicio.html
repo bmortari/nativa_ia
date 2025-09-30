@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Nativa IA - O Futuro com Agentes Inteligentes{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='mosaiko/inicio.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+
+    <!-- Seção 1: Hero (Abertura) -->
+    <section class="hero-section">
+        <div class="award-badge">
+            <img src="{{ url_for('static', path='img/selo_inovacao.png') }}" alt="Prêmio Inovação">
+            <span>Prêmio Inovação 2025</span>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Bem-vindo ao Ecossistema <span class="highlight-text">Nativa IA</span>
+            </h1>
+            <p class="hero-subtitle">
+                Construindo o futuro do serviço público com agentes de Inteligência Artificial autônomos, eficientes e centrados no ser humano.
+            </p>
+            <a href="{{ url_for('read_home') }}" class="cta-button">Explore os Agentes</a>
+        </div>
+        <div class="hero-image">
+             <img src="{{ url_for('static', path='img/nativa.png') }}" alt="Ilustração de IA">
+        </div>
+    </section>
+
+    <!-- Seção 2: Parceiros -->
+    <section class="partners-section">
+        <h2 class="section-title">Confiança e Colaboração</h2>
+        <p class="section-subtitle">Temos a honra de colaborar com instituições de vanguarda na transformação digital do setor público.</p>
+        <div class="partners-logos">
+            <!-- NOTA: Substitua '...' pelos caminhos corretos para os logos dos parceiros -->
+            <img src="{{ url_for('static', path='img/logo_tre_go.png') }}" alt="Logo TREs">
+            <img src="{{ url_for('static', path='img/logo_tre_ac.png') }}" alt="Logo TREs">
+            <img src="{{ url_for('static', path='img/PPGGTD.jpeg') }}" alt="Logo UFT">
+            <img src="{{ url_for('static', path='img/TJAP.jpg') }}" alt="Logo TJAP">
+            <img src="{{ url_for('static', path='img/logo_tre_ap.png') }}" alt="Logo TREs">
+        </div>
+    </section>
+
+    <!-- Seção 3: A Revolução dos Agentes de IA -->
+    <section class="feature-section">
+        <h2 class="section-title">Novas Fronteiras com Agentes de IA</h2>
+        <p class="section-subtitle">
+            Construídos para prestarem suporte em atos administrativos e judiciais, os agentes de inteligência artificial irão mudar a forma como trabalhamos. Nossa expectativa é que cada instituição utilize dezenas deste agentes ainda nesta década.
+        </p>
+        <div class="feature-cards">
+            <div class="feature-card">
+                <i class="uil uil-robot card-icon"></i>
+                <h3>Automação Inteligente</h3>
+                <p>Execute tarefas repetitivas e processos burocráticos com precisão e velocidade, 24/7.</p>
+            </div>
+            <div class="feature-card">
+                <i class="uil uil-chart-growth card-icon"></i>
+                <h3>Análise e Decisão</h3>
+                <p>Transforme grandes volumes de dados em decisões estratégicas informadas e baseadas em evidências.</p>
+            </div>
+            <div class="feature-card">
+                <i class="uil uil-users-alt card-icon"></i>
+                <h3>Foco no Cidadão</h3>
+                <p>Melhore a comunicação e a entrega de serviços, oferecendo respostas rápidas e acessíveis para todos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 4: Design Thinking -->
+    <section class="process-section">
+        <h2 class="section-title">Construção Centrada no Humano</h2>
+        <p class="section-subtitle">
+            Utilizamos o Design Thinking como pilar para garantir que cada agente seja não apenas tecnologicamente avançado, mas também genuinamente útil e intuitivo para quem o utiliza.
+        </p>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-icon"><i class="uil uil-search"></i></div>
+                <h3>1. Imersão</h3>
+                <p>Entendemos profundamente as dores, necessidades e o contexto dos usuários finais.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-icon"><i class="uil uil-brain"></i></div>
+                <h3>2. Análise</h3>
+                <p>Sintetizamos os aprendizados para definir os desafios e oportunidades de inovação.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-icon"><i class="uil uil-lightbulb-alt"></i></div>
+                <h3>3. Ideação</h3>
+                <p>Geramos uma vasta gama de ideias e soluções criativas para resolver os problemas.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-icon"><i class="uil uil-cube"></i></div>
+                <h3>4. Prototipagem</h3>
+                <p>Construímos versões iniciais dos agentes para testar e tangibilizar as soluções.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-icon"><i class="uil uil-check-circle"></i></div>
+                <h3>5. Validação</h3>
+                <p>Testamos com usuários reais, coletando feedback para refinar e aprimorar continuamente.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

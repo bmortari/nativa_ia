@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{# Define o título específico para esta página #}
+{% block title %}Mosaiko - Linguagem Simples{% endblock %}
+
+{# Adiciona a folha de estilo específica para a página de Linguagem Simples #}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', path='simples/simples.css') }}">
+{% endblock %}
+
+{# O conteúdo principal da página de Linguagem Simples é inserido aqui #}
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>Linguagem Simples</h1>
+        <p>Você pode colar um texto ou enviar um documento com normas, ofícios, comunicados ou qualquer conteúdo jurídico e institucional.
+            Eu reescrevo tudo de forma clara, objetiva e acessível — e ainda explico os termos jurídicos e palavras difíceis, para que qualquer pessoa possa compreender com facilidade.</p>
+    </div>
+    <div class="text-areas">
+        <div class="text-column">
+            <div class="text-column-header">
+                <i class="uil uil-file-alt"></i> Texto Original
+            </div>
+            <textarea class="textarea" id="input-text" placeholder="Insira o texto original aqui"></textarea>
+            <div class="word-count">
+                <span id="input-count">0 palavras</span>
+            </div>
+        </div>
+        <div class="text-column">
+            <div class="text-column-header">
+                <i class="uil uil-file-check-alt"></i> Texto Simplificado
+            </div>
+            <div class="textarea" id="output-text" data-placeholder="O texto em linguagem simples aparecerá aqui"></div>
+            <div class="word-count">
+                <span id="output-count">0 palavras</span>
+            </div>
+        </div>
+    </div>
+    <div class="button-container">
+        <button id="humanize-btn"><i class="uil uil-comment-alt-check simpli"></i> Explicar</button>
+        <button id="minuta-btn"><i class="uil uil-file-plus-alt simpli"></i> Minuta Simples</button>
+    </div>
+</div>
+{% endblock %}
+
+{# Adiciona o script JS específico para a interatividade desta página (se houver) #}
+{% block scripts %}
+    <script src="{{ url_for('static', path='simples/simples.js') }}"></script>
+{% endblock %}

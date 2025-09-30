@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Início{% endblock %}
+
+{% block content %}
+<div class="content-container">
+            
+    <div class="content-container" id="chat-box">
+        <div class="logo-container">
+            <img class="img-logo" src="\static\img\nativa.png" alt="Logo">
+        </div>
+        
+        <div class="welcome-text-container"> <h1 class="welcome-text">Bem-vindo(a) ao ecossistema </h1><h1 class="welcome-text-nativa">‎  Nativa IA</h1> </div>
+    </div>
+    
+    <!-- Container unificado para todos os cards -->
+    <div class="cards-container">
+        <!-- Card Consulta Normativa -->
+        <div class="card">
+            <div class="card-category">ChatBot</div>
+            <a href="{{ url_for('read_chatnormas') }}" class="card-link">
+                <i class="uil uil-comments-alt card-icon"></i>
+                <div class="card-title">Consulta Normativa</div>
+                <div class="card-description">Obtenha informações sobre normas e regulamentos de forma rápida e precisa.</div>
+            </a>
+            <div class="card-actions">
+                <a href="{{ url_for('read_chatnormas') }}" class="action-link" title="Ver o Produto"><i class="uil uil-eye"></i></a>
+                <a href="#" class="action-link" title="Ver o Código"><i class="uil uil-github"></i></a>
+                <a href="#" class="action-link" title="Ver o Artigo"><i class="uil uil-file-alt"></i></a>
+            </div>
+        </div>
+
+        <!-- Card PalanqueIA -->
+        <div class="card">
+            <div class="card-category">ChatBot</div>
+            <a href="{{ url_for('read_palanqueia') }}" class="card-link">
+                <i class="uil uil-create-dashboard card-icon"></i>
+                <div class="card-title">PalanqueIA</div>
+                <div class="card-description">ChatBot RAG para planos de governo no cenário eleitoral brasileiro.</div>
+            </a>
+            <div class="card-actions">
+                <a href="{{ url_for('read_palanqueia') }}" class="action-link" title="Ver o Produto"><i class="uil uil-eye"></i></a>
+                <a href="#" class="action-link" title="Ver o Código"><i class="uil uil-github"></i></a>
+                <a href="#" class="action-link" title="Ver o Artigo"><i class="uil uil-file-alt"></i></a>
+            </div>
+        </div>
+        
+        <!-- Card Auditoria -->
+        <div class="card">
+            <div class="card-category">Agente de IA</div>
+            <a href="{{ url_for('read_auditoria') }}" class="card-link">
+                <i class="uil uil-file-search-alt card-icon"></i>
+                <div class="card-title">Auditoria</div>
+                <div class="card-description">Ferramentas inteligentes para auxiliar no processo de auditoria.</div>
+            </a>
+            <div style="text-align: center; margin: 15px; font-weight: bold; color: #2c3e50;">
+                🏆 Prêmio Geração de Valor 2025
+            </div>
+            <div class="card-actions">
+                <a href="{{ url_for('read_auditoria') }}" class="action-link" title="Ver o Produto"><i class="uil uil-eye"></i></a>
+                <a href="#" class="action-link" title="Ver o Código"><i class="uil uil-github"></i></a>
+                <a href="#" class="action-link" title="Ver o Artigo"><i class="uil uil-file-alt"></i></a>
+            </div>
+        </div>
+
+        
+
+        <!-- Card Licitações -->
+        <div class="card">
+            <div class="card-category">Agente de IA</div>
+            <a href="{{ url_for('read_licitacao') }}" class="card-link">
+                <i class="uil uil-create-dashboard card-icon"></i>
+                <div class="card-title">Licitações</div>
+                <div class="card-description">Gerencie e acompanhe processos licitatórios com inteligência artificial.</div>
+            </a>
+            <div class="card-actions">
+                <a href="{{ url_for('read_licitacao') }}" class="action-link" title="Ver o Produto"><i class="uil uil-eye"></i></a>
+                <a href="#" class="action-link" title="Ver o Código"><i class="uil uil-github"></i></a>
+                <a href="#" class="action-link" title="Ver o Artigo"><i class="uil uil-file-alt"></i></a>
+            </div>
+        </div>
+
+        <!-- Card Checagem de Fatos -->
+        <div class="card">
+            <div class="card-category">Agente de IA</div>
+            <a href="{{ url_for('read_check') }}" class="card-link">
+                <i class="uil uil-file-import card-icon"></i>
+                <div class="card-title">Checagem de Fatos</div>
+                <div class="card-description">Examine o fato, extraia as declarações, consulte evidência e predite o veredito.</div>
+            </a>
+            <div class="card-actions">
+                <a href="{{ url_for('read_check') }}" class="action-link" title="Ver o Produto"><i class="uil uil-eye"></i></a>
+                <a href="#" class="action-link" title="Ver o Código"><i class="uil uil-github"></i></a>
+                <a href="#" class="action-link" title="Ver o Artigo"><i class="uil uil-file-alt"></i></a>
+            </div>
+        </div>
+
+        <!-- Card Linguagem Simples -->
+        <div class="card">
+            <div class="card-category">Agente de IA</div>
+            <a href="{{ url_for('read_simples') }}" class="card-link">
+                <i class="uil uil-lightbulb-alt card-icon"></i>
+                <div class="card-title">Linguagem Simples</div>
+                <div class="card-description">Transforme textos complexos em linguagem acessível e fácil de entender.</div>
+            </a>
+            <div class="card-actions">
+                <a href="{{ url_for('read_simples') }}" class="action-link" title="Ver o Produto"><i class="uil uil-eye"></i></a>
+                <a href="#" class="action-link" title="Ver o Código"><i class="uil uil-github"></i></a>
+                <a href="#" class="action-link" title="Ver o Artigo"><i class="uil uil-file-alt"></i></a>
+            </div>
+        </div>
+
+        <!-- INCLUIR OS 3 CONJUNTOS DE DADOS: FEIJOADA, PLANOS DE GOVERNO E NORMAS DO CNJ
+         INCLUIR BI DE PREVISAO DE CASOS NOVOS NO AMBITO DO TRE-GO -->
+        
+    </div>
+</div>
+{% endblock %}
